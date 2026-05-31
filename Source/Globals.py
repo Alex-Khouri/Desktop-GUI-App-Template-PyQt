@@ -11,6 +11,9 @@ EMPTY_STRING = ""
 
 # TODO: Add 'Source' enum
 
+def DEBUG(text):
+	print(f"DEBUG [{datetime.now()}]: {text}")
+
 def LOG(text):
 	print(f"LOG [{datetime.now()}]: {text}")
 

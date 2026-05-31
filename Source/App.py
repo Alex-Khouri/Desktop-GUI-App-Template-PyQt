@@ -11,23 +11,41 @@ from Worker import Worker
 class Application(QApplication):
 	def __init__(self):
 		super().__init__(sys.argv)
+		# Input Data
+		self.inputText = EMPTY_STRING
+
+		# Output Data
+		self.outputText = EMPTY_STRING
+
+		# Output Data
+		# TODO: Add these
+
+		# Qt Components
 		self.window = Window()
 		self.threadpool = QThreadPool()
+		# TODO: Ensure that `self.inputText` is being passed by reference (rather than value)
+		self.processTextWorker = Worker(self.processText, self.inputText)
+
+		# Thread Allocation
+		self.threadpool.start(self.processTextWorker)
+
+		# Signal Connection
+		self.processTextWorker.signals.result.connect(self.updateOutputDisplay)
+
+		# State Properties
+		self.analysisRunning = False
 
 	def processText(self, text):
 		# TODO: Complete this
 		pass
 
-	def updateOutputDisplay(self, text):
+	def updateOutputDisplay(self, newText):
 		# TODO: Complete this
-		pass
+		self.outputText = newText
 
 	def triggerTextProcessing(self):
-		inputText = ""	# TODO: Retrieve text from input widget element
-		worker = Worker(self.processText, inputText)
-		# TODO: Retrieve output from worker
-		worker.signals.result.connect(self.updateOutputDisplay)	# TODO: Pass output to display update
-		self.threadpool.start(worker)
+		self.inputText = ""	# TODO: Retrieve text from input widget element
+		self.processTextWorker.run()
 		# TODO: Retrieve output from worker, then display on ouput widget element
 
 	def run(self):

@@ -11,3 +11,4 @@ class Window(QWidget):
 	
 	def __populateWindowElements(self):
 		label = QLabel("Test Label", parent=self)
+		# TODO: Use "label.move" to position element in window
