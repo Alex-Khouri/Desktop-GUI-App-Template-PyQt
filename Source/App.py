@@ -17,23 +17,9 @@ class Application(QApplication):
 		# Output Data
 		self.outputText = EMPTY_STRING
 
-		# Output Data
-		# TODO: Add these
-
 		# Qt Components
 		self.window = Window()
 		self.threadpool = QThreadPool()
-		# TODO: Ensure that `self.inputText` is being passed by reference (rather than value)
-		self.processTextWorker = Worker(self.processText, self.inputText)
-
-		# Thread Allocation
-		self.threadpool.start(self.processTextWorker)
-
-		# Signal Connection
-		self.processTextWorker.signals.result.connect(self.updateOutputDisplay)
-
-		# State Properties
-		self.analysisRunning = False
 
 	def processText(self, text):
 		# TODO: Complete this
@@ -45,7 +31,10 @@ class Application(QApplication):
 
 	def triggerTextProcessing(self):
 		self.inputText = ""	# TODO: Retrieve text from input widget element
-		self.processTextWorker.run()
+		worker = Worker(self.processText, self.inputText)
+		self.threadpool.start(worker)
+		worker.signals.result.connect(self.updateOutputDisplay)
+		worker.run()
 		# TODO: Retrieve output from worker, then display on ouput widget element
 
 	def run(self):
