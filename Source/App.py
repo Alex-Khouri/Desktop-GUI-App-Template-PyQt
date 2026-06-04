@@ -6,8 +6,6 @@ from Globals import *
 from Window import Window
 from Worker import Worker
 
-# application = QApplication(sys.argv)
-
 class Application(QApplication):
 	def __init__(self):
 		super().__init__(sys.argv)
@@ -35,7 +33,6 @@ class Application(QApplication):
 		self.threadpool.start(worker)
 		worker.signals.result.connect(self.updateOutputDisplay)
 		worker.run()
-		# TODO: Retrieve output from worker, then display on ouput widget element
 
 	def run(self):
 		print("Starting app...")

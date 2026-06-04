@@ -4,7 +4,7 @@ from enum import Enum
 # GUI
 DEFAULT_WINDOW_HEIGHT		= 600
 DEFAULT_WINDOW_WIDTH		= 800
-WINDOW_TITLE 				= "HTML Reader"
+WINDOW_TITLE 				= "Data Digester"
 
 # MISCELLANEOUS
 EMPTY_STRING = ""
