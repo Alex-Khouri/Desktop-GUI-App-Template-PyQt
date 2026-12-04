@@ -16,7 +16,7 @@ class MainWindow(QMainWindow):
 		self.__output_label = QLabel("Output:")
 		self.__input_area = QPlainTextEdit()
 		self.__output_area = QPlainTextEdit()
-		# Add elements to layout(s)
+		# Add elements to layouts
 		self.__main_layout.addWidget(self.__input_label)
 		self.__main_layout.addWidget(self.__output_label,	2, 0, 1, 1)
 		self.__main_layout.addWidget(self.__input_area, 	1, 0, 1, 1)
