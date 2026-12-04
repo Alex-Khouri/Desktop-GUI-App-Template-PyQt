@@ -1,9 +1,9 @@
 from PyQt6.QtCore import QRunnable, QThreadPool, QObject, pyqtSignal, pyqtSlot
-from PyQt6.QtWidgets import QApplication, QWidget, QLabel
+from PyQt6.QtWidgets import *
 import sys
 
 from Globals import *
-from Window import Window
+from MainWindow import MainWindow
 from Worker import Worker
 
 class Application(QApplication):
@@ -16,7 +16,7 @@ class Application(QApplication):
 		self.outputText = EMPTY_STRING
 
 		# Qt Components
-		self.window = Window()
+		self.main_window = MainWindow()
 		self.threadpool = QThreadPool()
 
 	def processText(self, text):
@@ -36,7 +36,7 @@ class Application(QApplication):
 
 	def run(self):
 		print("Starting app...")
-		self.window.show()
+		self.main_window.show()
 		sys.exit(super().exec())
 		print("Stopping app...")
 
