@@ -1,5 +1,6 @@
 import sys
 
+from Config import *
 from Globals import *
 from MainWindow import *
 

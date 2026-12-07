@@ -1,6 +1,9 @@
 from PyQt6.QtCore import QRunnable, QObject, pyqtSignal, pyqtSlot
 import time
 
+from Config import *
+from Globals import *
+
 class WorkerSignals(QObject):
 	finished = pyqtSignal()
 	update = pyqtSignal(str)

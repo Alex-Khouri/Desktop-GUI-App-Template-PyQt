@@ -1,6 +1,7 @@
 from PyQt6.QtCore import QRunnable, QThreadPool, QObject, pyqtSignal, pyqtSlot
 from PyQt6.QtWidgets import *
 
+from Config import *
 from Globals import *
 from BackgroundWorker import *
 
@@ -24,15 +25,18 @@ class MainWindow(QMainWindow):
 		self.__output_text = QPlainTextEdit()
 		self.__start_button = QPushButton("Start")
 		self.__cancel_button = QPushButton("Cancel")
+		self.__clear_button = QPushButton("Clear")
 		# Configure GUI elements
 		self.__output_text.setReadOnly(True)
-		self.__cancel_button.setEnabled(False)
 		# Connect GUI element signals
 		self.__start_button.clicked.connect(self.startProcessing)
 		self.__cancel_button.clicked.connect(self.cancelProcessing)
+		self.__clear_button.clicked.connect(self.clearAllText)
+		self.__input_text.textChanged.connect(self.refreshDisplay)
 		# Add GUI elements to layouts
 		self.__main_button_layout.addWidget(self.__start_button, 	0, 0, 1, 1)
 		self.__main_button_layout.addWidget(self.__cancel_button,	0, 1, 1, 1)
+		self.__main_button_layout.addWidget(self.__clear_button, 	0, 2, 1, 1)
 		self.__main_layout.addWidget(self.__input_label,			0, 0, 1, 1)
 		self.__main_layout.addWidget(self.__output_label,			3, 0, 1, 1)
 		self.__main_layout.addWidget(self.__input_text, 			1, 0, 1, 1)
@@ -45,10 +49,11 @@ class MainWindow(QMainWindow):
 		self.__page_container.addWidget(self.__main_page)
 		# Add containers to window
 		self.setCentralWidget(self.__page_container)
+		# Initialise window state
+		self.setState(WINDOW_STATE.STOPPED)
 
 	def startProcessing(self):
-		self.__start_button.setEnabled(False)
-		self.__cancel_button.setEnabled(True)
+		self.setState(WINDOW_STATE.RUNNING)
 		inputText = self.__input_text.toPlainText()
 		self.__backgroundWorker = BackgroundWorker(inputText)
 		self.__backgroundWorker.signals.update.connect(self.updateOutput)
@@ -56,18 +61,36 @@ class MainWindow(QMainWindow):
 		self.__threadPool.start(self.__backgroundWorker)
 	
 	def finishProcessing(self):
-		self.__start_button.setEnabled(True)
-		self.__cancel_button.setEnabled(False)
+		self.setState(WINDOW_STATE.STOPPED)
 
 	def cancelProcessing(self):
-		self.__start_button.setEnabled(True)
-		self.__cancel_button.setEnabled(False)
+		self.setState(WINDOW_STATE.STOPPED)
 		self.__backgroundWorker.stop()
+		self.__output_text.clear()
+
+	def clearAllText(self):
+		self.__input_text.clear()
 		self.__output_text.clear()
 
 	def updateOutput(self, newOutput):
 		self.__output_text.setPlainText(newOutput)
 
+	def setState(self, newState):
+		self.__state = newState
+		self.refreshDisplay()
+
 	def refreshDisplay(self):
-		# TODO: Finish this (use this to update states of all display elements)
-		pass
+		if self.__state == WINDOW_STATE.RUNNING:
+			self.__input_text.setEnabled(False)
+			self.__start_button.setEnabled(False)
+			self.__cancel_button.setEnabled(True)
+			self.__clear_button.setEnabled(False)
+		elif self.__state == WINDOW_STATE.STOPPED:
+			input_text_is_not_empty = self.__input_text.toPlainText() != EMPTY_STRING
+			output_text_is_not_empty = self.__output_text.toPlainText() != EMPTY_STRING
+			self.__input_text.setEnabled(True)
+			self.__start_button.setEnabled(input_text_is_not_empty)
+			self.__cancel_button.setEnabled(False)
+			self.__clear_button.setEnabled(input_text_is_not_empty or output_text_is_not_empty)
+		else:
+			WARNING(f"Unsupported window state detected (during refresh): {self.__state}")

@@ -1,15 +1,10 @@
 from datetime import datetime
 from enum import Enum
 
-# GUI
-WINDOW_WIDTH				= 800
-WINDOW_HEIGHT				= 600
-WINDOW_TITLE 				= "App"
-
-# MISCELLANEOUS
-EMPTY_STRING = ""
-
-# TODO: Add 'Source' enum
+class WINDOW_STATE(Enum):
+	NULL 		= "NULL"
+	RUNNING 	= "RUNNING"
+	STOPPED 	= "STOPPED"
 
 def DEBUG(text):
 	print(f"DEBUG [{datetime.now()}]: {text}")
@@ -17,16 +12,12 @@ def DEBUG(text):
 def LOG(text):
 	print(f"LOG [{datetime.now()}]: {text}")
 
+def ASSERT(condition, text):
+	if not condition:
+		print(f"ASSERTION FAILURE [{datetime.now()}]: {text}")
+
 def ERROR(text):
 	print(f"ERROR [{datetime.now()}]: {text}")
 
-def ERROR_IF(condition, text):
-	if condition:
-		print(f"ERROR [{datetime.now()}]: {text}")
-
 def WARNING(text):
 	print(f"WARNING [{datetime.now()}]: {text}")
-
-def WARNING_IF(condition, text):
-	if condition:
-		print(f"WARNING [{datetime.now()}]: {text}")
