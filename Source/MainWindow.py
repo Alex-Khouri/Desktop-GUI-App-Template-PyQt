@@ -12,8 +12,8 @@ class MainWindow(QMainWindow):
 		super().resize(WINDOW_WIDTH, WINDOW_HEIGHT)
 		# Create multi-threading components
 		self.__threadPool = QThreadPool()
-		# Create containers
-		self.__main_container = QStackedWidget()
+		# Create containers, banners, and pages
+		self.__main_container = QWidget()
 		self.__main_banner = QWidget()
 		self.__page_container = QStackedWidget()
 		self.__home_page = QWidget()
@@ -42,13 +42,13 @@ class MainWindow(QMainWindow):
 		# Add elements to layouts
 		self.__main_layout.addWidget(self.__main_banner, 			0, 0, 1, 1)
 		self.__main_layout.addWidget(self.__page_container,			1, 0, 1, 1)
-		self.__home_button_layout.addWidget(self.__start_button, 	0, 0, 1, 1)
-		self.__home_button_layout.addWidget(self.__cancel_button,	0, 1, 1, 1)
-		self.__home_button_layout.addWidget(self.__clear_button, 	0, 2, 1, 1)
 		self.__home_layout.addWidget(self.__input_label,			0, 0, 1, 1)
 		self.__home_layout.addWidget(self.__input_text, 			1, 0, 1, 1)
 		self.__home_layout.addWidget(self.__output_label,			3, 0, 1, 1)
 		self.__home_layout.addWidget(self.__output_text,			4, 0, 1, 1)
+		self.__home_button_layout.addWidget(self.__start_button, 	0, 0, 1, 1)
+		self.__home_button_layout.addWidget(self.__cancel_button,	0, 1, 1, 1)
+		self.__home_button_layout.addWidget(self.__clear_button, 	0, 2, 1, 1)
 		# Add child layouts to parent layouts
 		self.__home_layout.addLayout(self.__home_button_layout,		2, 0, 1, 1)
 		# Assign layouts to containers
