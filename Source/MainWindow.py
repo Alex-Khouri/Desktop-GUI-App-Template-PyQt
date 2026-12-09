@@ -26,6 +26,8 @@ class MainWindow(QMainWindow):
 		self.__settings_layout = QGridLayout(self.__settings_page)
 		# Configure layouts
 		self.__main_banner_layout.setContentsMargins(0, 0, 0, 0)
+		# TODO: Experiment with different alignments
+		self.__settings_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
 		# Create GUI elements
 		self.__page_selector = QComboBox()
 		self.__input_label = QLabel("Input:")
@@ -35,7 +37,12 @@ class MainWindow(QMainWindow):
 		self.__start_button = QPushButton("Start")
 		self.__cancel_button = QPushButton("Cancel")
 		self.__clear_button = QPushButton("Clear")
-		self.TEST_BUTTON = QPushButton("TEST")
+		self.__settings_input_label_1 = QLabel("Option 1:")
+		self.__settings_input_label_2 = QLabel("Option 2:")
+		self.__settings_input_label_3 = QLabel("Option 3:")
+		self.__settings_input_1 = QComboBox()
+		self.__settings_input_2 = QComboBox()
+		self.__settings_input_3 = QComboBox()
 		# Configure GUI elements
 		self.__page_selector.addItems([
 			PAGE.HOME.value,
@@ -43,6 +50,21 @@ class MainWindow(QMainWindow):
 		])
 		self.__page_selector.setFixedWidth(150)
 		self.__output_text.setReadOnly(True)
+		self.__settings_input_1.addItems([
+			"Value 1",
+			"Value 2",
+			"Value 3"
+		])
+		self.__settings_input_2.addItems([
+			"Value 1",
+			"Value 2",
+			"Value 3"
+		])
+		self.__settings_input_3.addItems([
+			"Value 1",
+			"Value 2",
+			"Value 3"
+		])
 		# Connect GUI element signals
 		self.__page_selector.currentTextChanged.connect(self.selectPage)
 		self.__start_button.clicked.connect(self.startProcessing)
@@ -52,7 +74,7 @@ class MainWindow(QMainWindow):
 		# Add elements to layouts
 		self.__main_layout.addWidget(self.__main_banner_container, 			0, 0, 1, 1)
 		self.__main_layout.addWidget(self.__page_container,					1, 0, 1, 1)
-		self.__main_banner_layout.addWidget(self.TEST_BUTTON)
+		##### Place other main banner items here
 		self.__main_banner_layout.addStretch() # Add space between items (to place them at extremities)
 		self.__main_banner_layout.addWidget(self.__page_selector)
 		self.__home_layout.addWidget(self.__input_label,					0, 0, 1, 1)
@@ -62,6 +84,12 @@ class MainWindow(QMainWindow):
 		self.__home_button_layout.addWidget(self.__start_button, 			0, 0, 1, 1)
 		self.__home_button_layout.addWidget(self.__cancel_button,			0, 1, 1, 1)
 		self.__home_button_layout.addWidget(self.__clear_button, 			0, 2, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_input_label_1,		0, 0, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_input_label_2,		1, 0, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_input_label_3,		2, 0, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_input_1,			0, 1, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_input_2,			1, 1, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_input_3,			2, 1, 1, 1)
 		# Add child layouts to parent layouts
 		self.__home_layout.addLayout(self.__home_button_layout,				2, 0, 1, 1)
 		# Add pages to containers
@@ -102,9 +130,14 @@ class MainWindow(QMainWindow):
 		# TODO!: Finish this (switch between different pages)
 		try:
 			self.__current_page = PAGE(pageName)
-			print(self.__current_page.value)
+			if self.__current_page == PAGE.HOME:
+				self.__page_container.setCurrentWidget(self.__home_page)
+			elif self.__current_page == PAGE.SETTINGS:
+				self.__page_container.setCurrentWidget(self.__settings_page)
+			else:
+				ERROR(f"Unsupported page selected: {pageName}")
 		except ValueError:
-			ERROR(f"Invalid page selected: {pageName}")
+			ERROR(f"Invalid page name provided for page selection: {pageName}")
 
 	def setState(self, newState):
 		self.__current_state = newState
