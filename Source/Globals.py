@@ -1,10 +1,15 @@
 from datetime import datetime
 from enum import Enum
 
+class PAGE(Enum):
+	NULL		= "NULL"
+	HOME		= "Home"
+	SETTINGS	= "Settings"
+
 class WINDOW_STATE(Enum):
 	NULL 		= "NULL"
 	RUNNING 	= "RUNNING"
-	STOPPED 	= "STOPPED"
+	RESTING 	= "STOPPED"
 
 def DEBUG(text):
 	print(f"DEBUG [{datetime.now()}]: {text}")
