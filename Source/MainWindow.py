@@ -25,9 +25,7 @@ class MainWindow(QMainWindow):
 		self.__home_button_layout = QGridLayout()
 		self.__settings_layout = QGridLayout(self.__settings_page)
 		# Configure layouts
-		# TODO!: Make two groups of controls that are placed on extreme ends of the banner
-		self.__main_banner_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
-		self.__main_banner_layout.addStretch()
+		self.__main_banner_layout.setContentsMargins(0, 0, 0, 0)
 		# Create GUI elements
 		self.__page_selector = QComboBox()
 		self.__input_label = QLabel("Input:")
@@ -55,6 +53,7 @@ class MainWindow(QMainWindow):
 		self.__main_layout.addWidget(self.__main_banner_container, 			0, 0, 1, 1)
 		self.__main_layout.addWidget(self.__page_container,					1, 0, 1, 1)
 		self.__main_banner_layout.addWidget(self.TEST_BUTTON)
+		self.__main_banner_layout.addStretch() # Add space between items (to place them at extremities)
 		self.__main_banner_layout.addWidget(self.__page_selector)
 		self.__home_layout.addWidget(self.__input_label,					0, 0, 1, 1)
 		self.__home_layout.addWidget(self.__input_text, 					1, 0, 1, 1)
