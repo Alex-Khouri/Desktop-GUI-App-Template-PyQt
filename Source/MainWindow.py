@@ -18,16 +18,28 @@ class MainWindow(QMainWindow):
 		self.__page_container = QStackedWidget()
 		self.__home_page = QWidget()
 		self.__settings_page = QWidget()
+		self.__settings_left_column = QWidget()
+		self.__settings_right_column = QWidget()
+		# Create separators
+		self.__settings_header_separator = QFrame()
+		self.__settings_column_separator = QFrame()
+		# Configure separators
+		self.__settings_header_separator.setFrameShape(QFrame.Shape.HLine)
+		self.__settings_column_separator.setFrameShape(QFrame.Shape.VLine)
 		# Create layouts
 		self.__main_layout = QGridLayout(self.__main_container)
 		self.__main_banner_layout = QHBoxLayout(self.__main_banner_container)
 		self.__home_layout = QGridLayout(self.__home_page)
 		self.__home_button_layout = QGridLayout()
 		self.__settings_layout = QGridLayout(self.__settings_page)
+		self.__settings_left_layout = QGridLayout(self.__settings_left_column)
+		self.__settings_right_layout = QGridLayout(self.__settings_right_column)
 		# Configure layouts
 		self.__main_banner_layout.setContentsMargins(0, 0, 0, 0)
-		# TODO: Experiment with different alignments
-		self.__settings_layout.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
+		self.__settings_left_layout.setAlignment(
+			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+		self.__settings_right_layout.setAlignment(
+			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
 		# Create GUI elements
 		self.__page_selector = QComboBox()
 		self.__input_label = QLabel("Input:")
@@ -37,19 +49,31 @@ class MainWindow(QMainWindow):
 		self.__start_button = QPushButton("Start")
 		self.__cancel_button = QPushButton("Cancel")
 		self.__clear_button = QPushButton("Clear")
-		self.__settings_input_label_1 = QLabel("Option 1:")
-		self.__settings_input_label_2 = QLabel("Option 2:")
-		self.__settings_input_label_3 = QLabel("Option 3:")
+		self.__settings_input_label_1 = QLabel("Setting 1:")
+		self.__settings_input_label_2 = QLabel("Setting 2:")
+		self.__settings_input_label_3 = QLabel("Setting 3:")
+		self.__settings_input_label_4 = QLabel("Setting 4:")
+		self.__settings_input_label_5 = QLabel("Setting 5:")
+		self.__settings_input_label_6 = QLabel("Setting 6:")
 		self.__settings_input_1 = QComboBox()
 		self.__settings_input_2 = QComboBox()
 		self.__settings_input_3 = QComboBox()
+		self.__settings_input_4 = QComboBox()
+		self.__settings_input_5 = QComboBox()
+		self.__settings_input_6 = QComboBox()
 		# Configure GUI elements
 		self.__page_selector.addItems([
 			PAGE.HOME.value,
 			PAGE.SETTINGS.value
 		])
-		self.__page_selector.setFixedWidth(150)
+		self.__page_selector.setFixedWidth(PAGE_SELECTOR_WIDTH)
 		self.__output_text.setReadOnly(True)
+		self.__settings_input_1.setFixedWidth(SETTINGS_DROPDOWN_WIDTH)
+		self.__settings_input_2.setFixedWidth(SETTINGS_DROPDOWN_WIDTH)
+		self.__settings_input_3.setFixedWidth(SETTINGS_DROPDOWN_WIDTH)
+		self.__settings_input_4.setFixedWidth(SETTINGS_DROPDOWN_WIDTH)
+		self.__settings_input_5.setFixedWidth(SETTINGS_DROPDOWN_WIDTH)
+		self.__settings_input_6.setFixedWidth(SETTINGS_DROPDOWN_WIDTH)
 		self.__settings_input_1.addItems([
 			"Value 1",
 			"Value 2",
@@ -65,6 +89,21 @@ class MainWindow(QMainWindow):
 			"Value 2",
 			"Value 3"
 		])
+		self.__settings_input_4.addItems([
+			"Value 1",
+			"Value 2",
+			"Value 3"
+		])
+		self.__settings_input_5.addItems([
+			"Value 1",
+			"Value 2",
+			"Value 3"
+		])
+		self.__settings_input_6.addItems([
+			"Value 1",
+			"Value 2",
+			"Value 3"
+		])
 		# Connect GUI element signals
 		self.__page_selector.currentTextChanged.connect(self.selectPage)
 		self.__start_button.clicked.connect(self.startProcessing)
@@ -72,26 +111,36 @@ class MainWindow(QMainWindow):
 		self.__clear_button.clicked.connect(self.clearAllText)
 		self.__input_text.textChanged.connect(self.refreshDisplay)
 		# Add elements to layouts
-		self.__main_layout.addWidget(self.__main_banner_container, 			0, 0, 1, 1)
-		self.__main_layout.addWidget(self.__page_container,					1, 0, 1, 1)
+		self.__main_layout.addWidget(self.__main_banner_container, 					0, 0, 1, 1)
+		self.__main_layout.addWidget(self.__page_container,							1, 0, 1, 1)
 		##### Place other main banner items here
 		self.__main_banner_layout.addStretch() # Add space between items (to place them at extremities)
 		self.__main_banner_layout.addWidget(self.__page_selector)
-		self.__home_layout.addWidget(self.__input_label,					0, 0, 1, 1)
-		self.__home_layout.addWidget(self.__input_text, 					1, 0, 1, 1)
-		self.__home_layout.addWidget(self.__output_label,					3, 0, 1, 1)
-		self.__home_layout.addWidget(self.__output_text,					4, 0, 1, 1)
-		self.__home_button_layout.addWidget(self.__start_button, 			0, 0, 1, 1)
-		self.__home_button_layout.addWidget(self.__cancel_button,			0, 1, 1, 1)
-		self.__home_button_layout.addWidget(self.__clear_button, 			0, 2, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_input_label_1,		0, 0, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_input_label_2,		1, 0, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_input_label_3,		2, 0, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_input_1,			0, 1, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_input_2,			1, 1, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_input_3,			2, 1, 1, 1)
+		self.__home_layout.addWidget(self.__input_label,							0, 0, 1, 1)
+		self.__home_layout.addWidget(self.__input_text, 							1, 0, 1, 1)
+		self.__home_layout.addWidget(self.__output_label,							3, 0, 1, 1)
+		self.__home_layout.addWidget(self.__output_text,							4, 0, 1, 1)
+		self.__home_button_layout.addWidget(self.__start_button, 					0, 0, 1, 1)
+		self.__home_button_layout.addWidget(self.__cancel_button,					0, 1, 1, 1)
+		self.__home_button_layout.addWidget(self.__clear_button, 					0, 2, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_header_separator,			0, 0, 1, 3)
+		self.__settings_layout.addWidget(self.__settings_left_column,				1, 0, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_column_separator,			1, 1, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_right_column,				1, 2, 1, 1)
+		self.__settings_left_layout.addWidget(self.__settings_input_label_1,		0, 0, 1, 1)
+		self.__settings_left_layout.addWidget(self.__settings_input_label_2,		1, 0, 1, 1)
+		self.__settings_left_layout.addWidget(self.__settings_input_label_3,		2, 0, 1, 1)
+		self.__settings_left_layout.addWidget(self.__settings_input_1,				0, 1, 1, 1)
+		self.__settings_left_layout.addWidget(self.__settings_input_2,				1, 1, 1, 1)
+		self.__settings_left_layout.addWidget(self.__settings_input_3,				2, 1, 1, 1)
+		self.__settings_right_layout.addWidget(self.__settings_input_label_4,		0, 0, 1, 1)
+		self.__settings_right_layout.addWidget(self.__settings_input_label_5,		1, 0, 1, 1)
+		self.__settings_right_layout.addWidget(self.__settings_input_label_6,		2, 0, 1, 1)
+		self.__settings_right_layout.addWidget(self.__settings_input_4,				0, 1, 1, 1)
+		self.__settings_right_layout.addWidget(self.__settings_input_5,				1, 1, 1, 1)
+		self.__settings_right_layout.addWidget(self.__settings_input_6,				2, 1, 1, 1)
 		# Add child layouts to parent layouts
-		self.__home_layout.addLayout(self.__home_button_layout,				2, 0, 1, 1)
+		self.__home_layout.addLayout(self.__home_button_layout,						2, 0, 1, 1)
 		# Add pages to containers
 		self.__page_container.addWidget(self.__home_page)
 		self.__page_container.addWidget(self.__settings_page)
@@ -127,7 +176,6 @@ class MainWindow(QMainWindow):
 		self.__output_text.setPlainText(newOutput)
 
 	def selectPage(self, pageName):
-		# TODO!: Finish this (switch between different pages)
 		try:
 			self.__current_page = PAGE(pageName)
 			if self.__current_page == PAGE.HOME:
