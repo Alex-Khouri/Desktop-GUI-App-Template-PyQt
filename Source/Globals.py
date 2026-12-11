@@ -1,10 +1,15 @@
 from datetime import datetime
 from enum import Enum
 
-class PAGE(Enum):
+class MAIN_PAGE(Enum):
 	NULL		= "NULL"
 	HOME		= "Home"
 	SETTINGS	= "Settings"
+
+class SETTINGS_PAGE(Enum):
+	NULL			= "NULL"
+	GENERAL			= "General"
+	ADVANCED		= "Advanced"
 
 class WINDOW_STATE(Enum):
 	NULL 		= "NULL"
