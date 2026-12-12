@@ -20,7 +20,7 @@ class MainWindow(QMainWindow):
 		# 		and also occurs when __home_banner and __settings_banner aren't added to __page_banner_container.
 		self.__page_banner_container = QStackedWidget()
 		self.__home_banner = QWidget()
-		# TODO: Fix placement of settings selector (it sits too far to the left)
+		# TODO: Fix placement of settings selector (it sits too far to the right)
 		self.__settings_banner = QWidget()
 		self.__main_page_container = QStackedWidget()
 		self.__home_page = QWidget()
