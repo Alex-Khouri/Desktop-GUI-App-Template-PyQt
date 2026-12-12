@@ -14,11 +14,15 @@ class MainWindow(QMainWindow):
 		self.__threadPool = QThreadPool()
 		# Create containers
 		self.__main_container = QWidget()
-		self.__main_banner_container = QWidget()
+		self.__main_banner = QWidget()
+		# TODO: Fix margins for page banner (they're currently too large)
+		self.__page_banner_container = QStackedWidget()
+		self.__home_banner = QWidget()
+		# TODO: Fix placement of settings selector (it sits too far to the left)
+		self.__settings_banner = QWidget()
 		self.__main_page_container = QStackedWidget()
 		self.__home_page = QWidget()
 		self.__settings_page = QWidget()
-		self.__settings_banner_container = QWidget()
 		self.__settings_page_container = QStackedWidget()
 		self.__settings_page1 = QWidget()
 		self.__settings_page2 = QWidget()
@@ -27,6 +31,7 @@ class MainWindow(QMainWindow):
 		self.__settings_page2_left_column = QWidget()
 		self.__settings_page2_right_column = QWidget()
 		# Create separators
+		# TODO: Use one settings page header separator
 		self.__settings_page1_header_separator = QFrame()
 		self.__settings_page1_column_separator = QFrame()
 		self.__settings_page2_header_separator = QFrame()
@@ -38,11 +43,12 @@ class MainWindow(QMainWindow):
 		self.__settings_page2_column_separator.setFrameShape(QFrame.Shape.VLine)
 		# Create layouts
 		self.__main_layout = QGridLayout(self.__main_container)
-		self.__main_banner_layout = QHBoxLayout(self.__main_banner_container)
+		self.__main_banner_layout = QHBoxLayout(self.__main_banner)
+		self.__home_banner_layout = QHBoxLayout(self.__home_banner)
+		self.__settings_banner_layout = QHBoxLayout(self.__settings_banner)
 		self.__home_layout = QGridLayout(self.__home_page)
 		self.__home_button_layout = QGridLayout()
 		self.__settings_layout = QGridLayout(self.__settings_page)
-		self.__settings_banner_layout = QHBoxLayout(self.__settings_banner_container)
 		self.__settings_page1_layout = QGridLayout(self.__settings_page1)
 		self.__settings_page2_layout = QGridLayout(self.__settings_page2)
 		self.__settings_page1_left_layout = QGridLayout(self.__settings_page1_left_column)
@@ -51,8 +57,9 @@ class MainWindow(QMainWindow):
 		self.__settings_page2_right_layout = QGridLayout(self.__settings_page2_right_column)
 		# Configure layouts
 		self.__main_banner_layout.setContentsMargins(0, 0, 0, 0)
-		self.__settings_layout.setContentsMargins(0, 0, 0, 0)
+		self.__home_banner_layout.setContentsMargins(0, 0, 0, 0)
 		self.__settings_banner_layout.setContentsMargins(0, 0, 0, 0)
+		self.__settings_layout.setContentsMargins(0, 0, 0, 0)
 		self.__settings_layout.setAlignment(
 			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
 		self.__settings_page1_left_layout.setAlignment(
@@ -157,14 +164,13 @@ class MainWindow(QMainWindow):
 		self.__clear_button.clicked.connect(self.clearAllText)
 		self.__input_text.textChanged.connect(self.refreshDisplay)
 		# Add elements to layouts
-		self.__main_layout.addWidget(self.__main_banner_container, 						0, 0, 1, 1)
+		self.__main_layout.addWidget(self.__main_banner, 								0, 0, 1, 1)
 		self.__main_layout.addWidget(self.__main_page_container,						1, 0, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_banner_container, 				0, 0, 1, 1)
-		self.__settings_layout.addWidget(self.__settings_page_container,				1, 0, 1, 1)
+		self.__settings_layout.addWidget(self.__settings_page_container,				0, 0, 1, 1)
 		##### Place other main banner items here
+		self.__main_banner_layout.addWidget(self.__page_banner_container)
 		self.__main_banner_layout.addStretch() # Add space to shift subsequent items across
 		self.__main_banner_layout.addWidget(self.__main_page_selector)
-		self.__settings_banner_layout.addStretch() # Add space to shift subsequent items across
 		self.__settings_banner_layout.addWidget(self.__settings_page_selector)
 		self.__home_layout.addWidget(self.__input_label,								0, 0, 1, 1)
 		self.__home_layout.addWidget(self.__input_text, 								1, 0, 1, 1)
@@ -202,6 +208,8 @@ class MainWindow(QMainWindow):
 		# Add pages to containers
 		self.__main_page_container.addWidget(self.__home_page)
 		self.__main_page_container.addWidget(self.__settings_page)
+		self.__page_banner_container.addWidget(self.__home_banner)
+		self.__page_banner_container.addWidget(self.__settings_banner)
 		self.__settings_page_container.addWidget(self.__settings_page1)
 		self.__settings_page_container.addWidget(self.__settings_page2)
 		# Add containers to window
@@ -209,6 +217,7 @@ class MainWindow(QMainWindow):
 		# Initialise window state
 		self.__current_main_page = MAIN_PAGE.HOME
 		self.__main_page_container.setCurrentWidget(self.__home_page)
+		self.__page_banner_container.setCurrentWidget(self.__home_banner)
 		self.__current_settings_page = SETTINGS_PAGE.GENERAL
 		self.__settings_page_container.setCurrentWidget(self.__settings_page1)
 		self.__current_state = WINDOW_STATE.RESTING
@@ -242,10 +251,12 @@ class MainWindow(QMainWindow):
 			self.__current_main_page = MAIN_PAGE(pageName)
 			if self.__current_main_page == MAIN_PAGE.HOME:
 				self.__main_page_container.setCurrentWidget(self.__home_page)
+				self.__page_banner_container.setCurrentWidget(self.__home_banner)
 			elif self.__current_main_page == MAIN_PAGE.SETTINGS:
 				self.selectSettingsPage(SETTINGS_PAGE.GENERAL.value)
 				self.__settings_page_selector.setCurrentText(SETTINGS_PAGE.GENERAL.value)
 				self.__main_page_container.setCurrentWidget(self.__settings_page)
+				self.__page_banner_container.setCurrentWidget(self.__settings_banner)
 			else:
 				ERROR(f"Unsupported main page selected: {pageName}")
 		except ValueError:
