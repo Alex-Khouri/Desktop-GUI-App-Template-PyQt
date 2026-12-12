@@ -32,9 +32,6 @@ class MainWindow(QMainWindow):
 		self.__settings_page1_right_column = QWidget()
 		self.__settings_page2_left_column = QWidget()
 		self.__settings_page2_right_column = QWidget()
-		# Configure containers
-		self.__page_banner_container.setContentsMargins(0, 0, 0, 0)
-		self.__page_banner_container.setFrameShape(QFrame.Shape.NoFrame)
 		# Create separators
 		# TODO: Use one settings page header separator
 		self.__settings_page1_header_separator = QFrame()
