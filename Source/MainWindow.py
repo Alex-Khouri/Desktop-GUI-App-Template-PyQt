@@ -18,6 +18,7 @@ class MainWindow(QMainWindow):
 		# TODO: Fix margins for page banner (they're currently too large).
 		# 		This problem is only caused when __page_banner_container is added to __main_banner_layout,
 		# 		and also occurs when __home_banner and __settings_banner aren't added to __page_banner_container.
+		#		NB: Problem is caused by height of widget, NOT its margins
 		self.__page_banner_container = QStackedWidget()
 		self.__home_banner = QWidget()
 		# TODO: Fix placement of settings selector (it sits too far to the right)
