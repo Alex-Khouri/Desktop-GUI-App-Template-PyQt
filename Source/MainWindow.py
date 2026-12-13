@@ -15,13 +15,12 @@ class MainWindow(QMainWindow):
 		# Create containers
 		self.__main_container = QWidget()
 		self.__main_banner = QWidget()
-		# TODO: Fix margins for page banner (they're currently too large).
-		# 		This problem is only caused when __page_banner_container is added to __main_banner_layout,
-		# 		and also occurs when __home_banner and __settings_banner aren't added to __page_banner_container.
-		#		NB: Problem is caused by height of widget, NOT its margins
 		self.__page_banner_container = QStackedWidget()
+		self.__page_banner_container.setSizePolicy(
+			QSizePolicy.Policy.Fixed,
+			QSizePolicy.Policy.Fixed
+		)
 		self.__home_banner = QWidget()
-		# TODO: Fix placement of settings selector (it sits too far to the right)
 		self.__settings_banner = QWidget()
 		self.__main_page_container = QStackedWidget()
 		self.__home_page = QWidget()
@@ -33,8 +32,10 @@ class MainWindow(QMainWindow):
 		self.__settings_page1_right_column = QWidget()
 		self.__settings_page2_left_column = QWidget()
 		self.__settings_page2_right_column = QWidget()
+		# Configure containers
+		self.__page_banner_container.setContentsMargins(0, 0, 0, 0)
 		# Create separators
-		# TODO: Use one settings page header separator
+		# TODO: Use a single separator object for the settings page header
 		self.__settings_page1_header_separator = QFrame()
 		self.__settings_page1_column_separator = QFrame()
 		self.__settings_page2_header_separator = QFrame()
@@ -83,6 +84,10 @@ class MainWindow(QMainWindow):
 		self.__cancel_button = QPushButton("Cancel")
 		self.__clear_button = QPushButton("Clear")
 		self.__settings_page_selector = QComboBox()
+		# TODO: See if this could work (rather than using fixed size for the page banner container)
+		# self.__settings_page_selector.setSizeAdjustPolicy(
+		# 	QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
+		# )
 		self.__settings_input_label_1 = QLabel("Setting 1:")
 		self.__settings_input_label_2 = QLabel("Setting 2:")
 		self.__settings_input_label_3 = QLabel("Setting 3:")
