@@ -29,8 +29,9 @@ class MainWindow(QMainWindow):
 		self.__settings_page2_left_column = QWidget()
 		self.__settings_page2_right_column = QWidget()
 		# Configure containers
-		##### This is done because stacked widgets add whitespace around themselves
-		##### when being placed inside QHBoxLayouts.
+		##### Page banner container size policy must be set to prevent stacked widgets from
+		##### ading whitespace around themselves when being placed inside layouts.
+		##### This has been confirmed to occur with both QHBoxLayouts and QGridLayouts.
 		self.__page_banner_container.setSizePolicy(
 			QSizePolicy.Policy.Fixed,
 			QSizePolicy.Policy.Fixed
@@ -77,6 +78,7 @@ class MainWindow(QMainWindow):
 			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
 		# Create GUI elements
 		self.__main_page_selector = QComboBox()
+		self.__settings_page_selector = QComboBox()
 		self.__input_label = QLabel("Input:")
 		self.__output_label = QLabel("Output:")
 		self.__input_text = QPlainTextEdit()
@@ -84,15 +86,6 @@ class MainWindow(QMainWindow):
 		self.__start_button = QPushButton("Start")
 		self.__cancel_button = QPushButton("Cancel")
 		self.__clear_button = QPushButton("Clear")
-		self.__settings_page_selector = QComboBox()
-		# TODO: See if this could work (rather than using fixed size for the page banner container).
-		#		This would be helpful because the page banner's height is determined by the largest widget
-		#		the largest widget that exists in any of its widgets (meaning that smaller widgets
-		#		have extra whitespace around them).
-		#		NB: IT MIGHT BE EASIEST TO FIX THIS BY USING CONSTANT HEIGHT FOR EVERYTHING IN THE PAGE BANNER
-		# self.__settings_page_selector.setSizeAdjustPolicy(
-		# 	QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
-		# )
 		self.__settings_input_label_1 = QLabel("Setting 1:")
 		self.__settings_input_label_2 = QLabel("Setting 2:")
 		self.__settings_input_label_3 = QLabel("Setting 3:")
@@ -110,17 +103,24 @@ class MainWindow(QMainWindow):
 		self.__settings_input_7 = QComboBox()
 		self.__settings_input_8 = QComboBox()
 		# Configure GUI elements
+		##### MAIN BANNER (start)
+		##### The page banner's height is determined by the tallest widget that it contains,
+		##### which in turn dictates the main banner's height.
+		##### Therefore, all visible elements inside the banner must have the same height.
 		self.__main_page_selector.addItems([
 			MAIN_PAGE.HOME.value,
 			MAIN_PAGE.SETTINGS.value
 		])
 		self.__main_page_selector.setFixedWidth(MAIN_PAGE_SELECTOR_WIDTH)
-		self.__output_text.setReadOnly(True)
+		self.__main_page_selector.setFixedHeight(MAIN_BANNER_ITEM_HEIGHT)
 		self.__settings_page_selector.addItems([
 			SETTINGS_PAGE.GENERAL.value,
 			SETTINGS_PAGE.ADVANCED.value
 		])
 		self.__settings_page_selector.setFixedWidth(SETTINGS_PAGE_SELECTOR_WIDTH)
+		self.__settings_page_selector.setFixedHeight(MAIN_BANNER_ITEM_HEIGHT)
+		##### MAIN BANNER (end)
+		self.__output_text.setReadOnly(True)
 		self.__settings_input_1.setFixedWidth(SETTINGS_INPUT_WIDTH)
 		self.__settings_input_2.setFixedWidth(SETTINGS_INPUT_WIDTH)
 		self.__settings_input_3.setFixedWidth(SETTINGS_INPUT_WIDTH)
@@ -179,7 +179,6 @@ class MainWindow(QMainWindow):
 		# Add elements to layouts
 		self.__main_layout.addWidget(self.__main_banner, 									0, 0, 1, 1)
 		self.__main_layout.addWidget(self.__main_page_container,							1, 0, 1, 1)
-		##### Place other main banner items here
 		self.__main_banner_layout.addWidget(self.__page_banner_container)
 		self.__main_banner_layout.addStretch() # Add space to shift subsequent items across
 		self.__main_banner_layout.addWidget(self.__main_page_selector)
