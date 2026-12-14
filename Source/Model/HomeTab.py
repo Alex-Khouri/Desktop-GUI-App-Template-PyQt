@@ -2,8 +2,8 @@ from Config import *
 from Globals import *
 
 class HomeTab:
-	def __init__(self, name=HOME_TAB_DEFAULT_BASE_NAME):
-		self.__name = EMPTY_STRING
+	def __init__(self, name:str):
+		self.__name = name
 		self.__input_text = EMPTY_STRING
 		self.__output_text = EMPTY_STRING
 

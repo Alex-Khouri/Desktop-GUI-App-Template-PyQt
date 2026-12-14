@@ -230,7 +230,8 @@ class MainWindow(QMainWindow):
 		# Initialise controllers
 		# TODO!: Finish this (initialise HomeTabController)
 		# Initialise state values
-		# TODO!: Render tabs (once HomeTabController initialisation has been completed)
+		# TODO!: Render tabs (once HomeTabController initialisation has been completed).
+		#		 Use QTabWidget for drawing tabs in GUI.
 		self.__current_main_page = MAIN_PAGE.HOME
 		self.__main_page_container.setCurrentWidget(self.__home_page)
 		self.__page_banner_container.setCurrentWidget(self.__home_banner)
@@ -275,10 +276,10 @@ class MainWindow(QMainWindow):
 				self.__page_banner_container.setCurrentWidget(self.__settings_banner)
 			else:
 				ERROR(SOURCE.MAIN_WINDOW,
-				      f"Unsupported main page selected: {pageName}")
+				    f"Unsupported main page selected: {pageName}")
 		except ValueError:
 			ERROR(SOURCE.MAIN_WINDOW,
-			      f"Invalid main page name provided for page selection: {pageName}")
+			    f"Invalid main page name provided for page selection: {pageName}")
 
 	def selectSettingsPage(self, pageName):
 		try:
@@ -289,10 +290,10 @@ class MainWindow(QMainWindow):
 				self.__settings_page_container.setCurrentWidget(self.__settings_page2)
 			else:
 				ERROR(SOURCE.MAIN_WINDOW,
-				      f"Unsupported settings page selected: {pageName}")
+				    f"Unsupported settings page selected: {pageName}")
 		except ValueError:
 			ERROR(SOURCE.MAIN_WINDOW,
-			      f"Invalid settings page name provided for page selection: {pageName}")
+			    f"Invalid settings page name provided for page selection: {pageName}")
 
 	def setState(self, newState):
 		self.__current_state = newState
@@ -315,4 +316,4 @@ class MainWindow(QMainWindow):
 			self.__clear_button.setEnabled(input_text_is_not_empty or output_text_is_not_empty)
 		else:
 			WARNING(SOURCE.MAIN_WINDOW,
-			        f"Unsupported window state detected (during refresh): {self.__current_state}")
+			    f"Unsupported window state detected (during refresh): {self.__current_state}")
