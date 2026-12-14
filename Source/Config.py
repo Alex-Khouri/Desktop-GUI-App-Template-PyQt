@@ -2,7 +2,8 @@ from datetime import datetime
 from enum import Enum
 
 # GUI
-MAIN_BANNER_ITEM_HEIGHT				= 40 # Must be enough to accommodate all banner GUI elements
+HOME_TAB_DEFAULT_BASE_NAME			= "Tab"
+MAIN_BANNER_ITEM_HEIGHT				= 35 # Must be enough to accommodate all banner GUI elements
 MAIN_PAGE_SELECTOR_WIDTH			= 150
 SETTINGS_PAGE_SELECTOR_WIDTH		= 150
 SETTINGS_INPUT_WIDTH				= 150

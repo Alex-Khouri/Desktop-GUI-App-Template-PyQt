@@ -2,7 +2,7 @@ import sys
 
 from Config import *
 from Globals import *
-from MainWindow import *
+from View.MainWindow import *
 
 class Application(QApplication):
 	def __init__(self):

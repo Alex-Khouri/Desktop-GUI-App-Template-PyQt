@@ -1,6 +1,14 @@
 from datetime import datetime
 from enum import Enum
 
+class SOURCE(Enum):
+	APP						= "App"
+	BACKGROUND_WORKER		= "BackgroundWorker"
+	GLOBALS					= "Globals"
+	HOME_TAB				= "HomeTab"
+	HOME_TAB_CONTROLLER		= "HomeTabController"
+	MAIN_WINDOW				= "MainWindow"
+
 class MAIN_PAGE(Enum):
 	NULL		= "NULL"
 	HOME		= "Home"
@@ -16,18 +24,18 @@ class WINDOW_STATE(Enum):
 	RUNNING 	= "RUNNING"
 	RESTING 	= "STOPPED"
 
-def DEBUG(text):
-	print(f"DEBUG [{datetime.now()}]: {text}")
+def DEBUG(source:SOURCE, text):
+	print(f"DEBUG [{datetime.now()}] [{source.value}]: {text}")
 
-def LOG(text):
-	print(f"LOG [{datetime.now()}]: {text}")
+def LOG(source:SOURCE, text):
+	print(f"LOG [{datetime.now()}] [{source.value}]: {text}")
 
-def ASSERT(condition, text):
+def ASSERT(condition, source:SOURCE, text):
 	if not condition:
-		print(f"ASSERTION FAILURE [{datetime.now()}]: {text}")
+		print(f"ASSERTION FAILURE [{datetime.now()}] [{source.value}]: {text}")
 
-def ERROR(text):
-	print(f"ERROR [{datetime.now()}]: {text}")
+def ERROR(source:SOURCE, text):
+	print(f"ERROR [{datetime.now()}] [{source.value}]: {text}")
 
-def WARNING(text):
-	print(f"WARNING [{datetime.now()}]: {text}")
+def WARNING(source:SOURCE, text):
+	print(f"WARNING [{datetime.now()}] [{source.value}]: {text}")

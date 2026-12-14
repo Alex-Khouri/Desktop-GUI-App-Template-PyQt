@@ -3,7 +3,8 @@ from PyQt6.QtWidgets import *
 
 from Config import *
 from Globals import *
-from BackgroundWorker import *
+from Model.HomeTab import *
+from View.BackgroundWorker import *
 
 class MainWindow(QMainWindow):
 	def __init__(self):
@@ -29,9 +30,9 @@ class MainWindow(QMainWindow):
 		self.__settings_page2_left_column = QWidget()
 		self.__settings_page2_right_column = QWidget()
 		# Configure containers
-		##### Page banner container size policy must be set to prevent stacked widgets from
-		##### ading whitespace around themselves when being placed inside layouts.
-		##### This has been confirmed to occur with both QHBoxLayouts and QGridLayouts.
+		#---- Page banner container size policy must be set to prevent stacked widgets from
+		#---- ading whitespace around themselves when being placed inside layouts.
+		#---- This has been confirmed to occur with both QHBoxLayouts and QGridLayouts.
 		self.__page_banner_container.setSizePolicy(
 			QSizePolicy.Policy.Fixed,
 			QSizePolicy.Policy.Fixed
@@ -103,10 +104,10 @@ class MainWindow(QMainWindow):
 		self.__settings_input_7 = QComboBox()
 		self.__settings_input_8 = QComboBox()
 		# Configure GUI elements
-		##### MAIN BANNER (start)
-		##### The page banner's height is determined by the tallest widget that it contains,
-		##### which in turn dictates the main banner's height.
-		##### Therefore, all visible elements inside the banner must have the same height.
+		#---- MAIN BANNER (start)
+		#---- The page banner's height is determined by the tallest widget that it contains,
+		#---- which in turn dictates the main banner's height.
+		#---- Therefore, all visible elements inside the banner must have the same height.
 		self.__main_page_selector.addItems([
 			MAIN_PAGE.HOME.value,
 			MAIN_PAGE.SETTINGS.value
@@ -119,7 +120,7 @@ class MainWindow(QMainWindow):
 		])
 		self.__settings_page_selector.setFixedWidth(SETTINGS_PAGE_SELECTOR_WIDTH)
 		self.__settings_page_selector.setFixedHeight(MAIN_BANNER_ITEM_HEIGHT)
-		##### MAIN BANNER (end)
+		#---- MAIN BANNER (end)
 		self.__output_text.setReadOnly(True)
 		self.__settings_input_1.setFixedWidth(SETTINGS_INPUT_WIDTH)
 		self.__settings_input_2.setFixedWidth(SETTINGS_INPUT_WIDTH)
@@ -226,7 +227,10 @@ class MainWindow(QMainWindow):
 		self.__settings_page_container.addWidget(self.__settings_page2)
 		# Add containers to window
 		self.setCentralWidget(self.__main_container)
-		# Initialise window state
+		# Initialise controllers
+		# TODO!: Finish this (initialise HomeTabController)
+		# Initialise state values
+		# TODO!: Render tabs (once HomeTabController initialisation has been completed)
 		self.__current_main_page = MAIN_PAGE.HOME
 		self.__main_page_container.setCurrentWidget(self.__home_page)
 		self.__page_banner_container.setCurrentWidget(self.__home_banner)
@@ -270,9 +274,11 @@ class MainWindow(QMainWindow):
 				self.__main_page_container.setCurrentWidget(self.__settings_page)
 				self.__page_banner_container.setCurrentWidget(self.__settings_banner)
 			else:
-				ERROR(f"Unsupported main page selected: {pageName}")
+				ERROR(SOURCE.MAIN_WINDOW,
+				      f"Unsupported main page selected: {pageName}")
 		except ValueError:
-			ERROR(f"Invalid main page name provided for page selection: {pageName}")
+			ERROR(SOURCE.MAIN_WINDOW,
+			      f"Invalid main page name provided for page selection: {pageName}")
 
 	def selectSettingsPage(self, pageName):
 		try:
@@ -282,9 +288,11 @@ class MainWindow(QMainWindow):
 			elif self.__current_settings_page == SETTINGS_PAGE.ADVANCED:
 				self.__settings_page_container.setCurrentWidget(self.__settings_page2)
 			else:
-				ERROR(f"Unsupported settings page selected: {pageName}")
+				ERROR(SOURCE.MAIN_WINDOW,
+				      f"Unsupported settings page selected: {pageName}")
 		except ValueError:
-			ERROR(f"Invalid settings page name provided for page selection: {pageName}")
+			ERROR(SOURCE.MAIN_WINDOW,
+			      f"Invalid settings page name provided for page selection: {pageName}")
 
 	def setState(self, newState):
 		self.__current_state = newState
@@ -306,4 +314,5 @@ class MainWindow(QMainWindow):
 			self.__cancel_button.setEnabled(False)
 			self.__clear_button.setEnabled(input_text_is_not_empty or output_text_is_not_empty)
 		else:
-			WARNING(f"Unsupported window state detected (during refresh): {self.__current_state}")
+			WARNING(SOURCE.MAIN_WINDOW,
+			        f"Unsupported window state detected (during refresh): {self.__current_state}")
