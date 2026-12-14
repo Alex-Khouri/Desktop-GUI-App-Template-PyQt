@@ -16,10 +16,6 @@ class MainWindow(QMainWindow):
 		self.__main_container = QWidget()
 		self.__main_banner = QWidget()
 		self.__page_banner_container = QStackedWidget()
-		self.__page_banner_container.setSizePolicy(
-			QSizePolicy.Policy.Fixed,
-			QSizePolicy.Policy.Fixed
-		)
 		self.__home_banner = QWidget()
 		self.__settings_banner = QWidget()
 		self.__main_page_container = QStackedWidget()
@@ -32,6 +28,13 @@ class MainWindow(QMainWindow):
 		self.__settings_page1_right_column = QWidget()
 		self.__settings_page2_left_column = QWidget()
 		self.__settings_page2_right_column = QWidget()
+		# Configure containers
+		##### This is done because stacked widgets add whitespace around themselves
+		##### when being placed inside QHBoxLayouts.
+		self.__page_banner_container.setSizePolicy(
+			QSizePolicy.Policy.Fixed,
+			QSizePolicy.Policy.Fixed
+		)
 		# Create separators
 		# TODO: Use a single separator object for the settings page header
 		self.__settings_page1_header_separator = QFrame()
@@ -82,7 +85,11 @@ class MainWindow(QMainWindow):
 		self.__cancel_button = QPushButton("Cancel")
 		self.__clear_button = QPushButton("Clear")
 		self.__settings_page_selector = QComboBox()
-		# TODO: See if this could work (rather than using fixed size for the page banner container)
+		# TODO: See if this could work (rather than using fixed size for the page banner container).
+		#		This would be helpful because the page banner's height is determined by the largest widget
+		#		the largest widget that exists in any of its widgets (meaning that smaller widgets
+		#		have extra whitespace around them).
+		#		NB: IT MIGHT BE EASIEST TO FIX THIS BY USING CONSTANT HEIGHT FOR EVERYTHING IN THE PAGE BANNER
 		# self.__settings_page_selector.setSizeAdjustPolicy(
 		# 	QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
 		# )
