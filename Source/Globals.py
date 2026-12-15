@@ -2,6 +2,7 @@ from datetime import datetime
 from enum import Enum
 
 class SOURCE(Enum):
+	NULL					= "NULL"
 	APP						= "App"
 	BACKGROUND_WORKER		= "BackgroundWorker"
 	GLOBALS					= "Globals"

@@ -3,6 +3,7 @@ from PyQt6.QtWidgets import *
 
 from Config import *
 from Globals import *
+from Controller.HomeTabController import *
 from Model.HomeTab import *
 from View.BackgroundWorker import *
 
@@ -13,6 +14,8 @@ class MainWindow(QMainWindow):
 		super().resize(WINDOW_WIDTH, WINDOW_HEIGHT)
 		# Create multi-threading components
 		self.__threadPool = QThreadPool()
+		# Create controllers
+		self.__homeTabController = HomeTabController(CREATE_FIRST_TAB)
 		# Create containers
 		self.__main_container = QWidget()
 		self.__main_banner = QWidget()
@@ -20,7 +23,7 @@ class MainWindow(QMainWindow):
 		self.__home_banner = QWidget()
 		self.__settings_banner = QWidget()
 		self.__main_page_container = QStackedWidget()
-		self.__home_page = QWidget()
+		self.__home_pages: list[QWidget] = list()
 		self.__settings_page = QWidget()
 		self.__settings_page_container = QStackedWidget()
 		self.__settings_page1 = QWidget()
@@ -37,8 +40,9 @@ class MainWindow(QMainWindow):
 			QSizePolicy.Policy.Fixed,
 			QSizePolicy.Policy.Fixed
 		)
+		# Initialise container collections
+		self.__home_pages.append(QWidget())
 		# Create separators
-		# TODO: Use a single separator object for the settings page header
 		self.__settings_page1_header_separator = QFrame()
 		self.__settings_page1_column_separator = QFrame()
 		self.__settings_page2_header_separator = QFrame()
@@ -53,7 +57,7 @@ class MainWindow(QMainWindow):
 		self.__main_banner_layout = QHBoxLayout(self.__main_banner)
 		self.__home_banner_layout = QHBoxLayout(self.__home_banner)
 		self.__settings_banner_layout = QHBoxLayout(self.__settings_banner)
-		self.__home_page_layout = QGridLayout(self.__home_page)
+		self.__home_page_layouts: list[QGridLayout] = list()
 		self.__home_button_layout = QGridLayout()
 		self.__settings_page_layout = QGridLayout(self.__settings_page)
 		self.__settings_page1_layout = QGridLayout(self.__settings_page1)
@@ -62,6 +66,8 @@ class MainWindow(QMainWindow):
 		self.__settings_page1_right_layout = QGridLayout(self.__settings_page1_right_column)
 		self.__settings_page2_left_layout = QGridLayout(self.__settings_page2_left_column)
 		self.__settings_page2_right_layout = QGridLayout(self.__settings_page2_right_column)
+		# Initialise layout collections
+		self.__home_page_layouts.append(QGridLayout(self.__home_pages[0]))
 		# Configure layouts
 		self.__main_banner_layout.setContentsMargins(0, 0, 0, 0)
 		self.__home_banner_layout.setContentsMargins(0, 0, 0, 0)
@@ -80,6 +86,7 @@ class MainWindow(QMainWindow):
 		# Create GUI elements
 		self.__main_page_selector = QComboBox()
 		self.__settings_page_selector = QComboBox()
+		self.__home_page_tabs = QTabWidget()
 		self.__input_label = QLabel("Input:")
 		self.__output_label = QLabel("Output:")
 		self.__input_text = QPlainTextEdit()
@@ -120,6 +127,7 @@ class MainWindow(QMainWindow):
 		])
 		self.__settings_page_selector.setFixedWidth(SETTINGS_PAGE_SELECTOR_WIDTH)
 		self.__settings_page_selector.setFixedHeight(MAIN_BANNER_ITEM_HEIGHT)
+		# TODO!: Finish implementing tabbed display for home pages
 		#---- MAIN BANNER (end)
 		self.__output_text.setReadOnly(True)
 		self.__settings_input_1.setFixedWidth(SETTINGS_INPUT_WIDTH)
@@ -183,12 +191,13 @@ class MainWindow(QMainWindow):
 		self.__main_banner_layout.addWidget(self.__page_banner_container)
 		self.__main_banner_layout.addStretch() # Add space to shift subsequent items across
 		self.__main_banner_layout.addWidget(self.__main_page_selector)
+		self.__home_banner_layout.addWidget(self.__home_page_tabs)
 		self.__settings_banner_layout.addWidget(self.__settings_page_selector)
 		self.__settings_page_layout.addWidget(self.__settings_page_container,				0, 0, 1, 1)
-		self.__home_page_layout.addWidget(self.__input_label,								0, 0, 1, 1)
-		self.__home_page_layout.addWidget(self.__input_text, 								1, 0, 1, 1)
-		self.__home_page_layout.addWidget(self.__output_label,								3, 0, 1, 1)
-		self.__home_page_layout.addWidget(self.__output_text,								4, 0, 1, 1)
+		self.__home_page_layouts[0].addWidget(self.__input_label,							0, 0, 1, 1)
+		self.__home_page_layouts[0].addWidget(self.__input_text, 							1, 0, 1, 1)
+		self.__home_page_layouts[0].addWidget(self.__output_label,							3, 0, 1, 1)
+		self.__home_page_layouts[0].addWidget(self.__output_text,							4, 0, 1, 1)
 		self.__home_button_layout.addWidget(self.__start_button, 							0, 0, 1, 1)
 		self.__home_button_layout.addWidget(self.__cancel_button,							0, 1, 1, 1)
 		self.__home_button_layout.addWidget(self.__clear_button, 							0, 2, 1, 1)
@@ -217,9 +226,9 @@ class MainWindow(QMainWindow):
 		self.__settings_page2_right_layout.addWidget(self.__settings_input_7,				0, 1, 1, 1)
 		self.__settings_page2_right_layout.addWidget(self.__settings_input_8,				1, 1, 1, 1)
 		# Add child layouts to parent layouts
-		self.__home_page_layout.addLayout(self.__home_button_layout,						2, 0, 1, 1)
+		self.__home_page_layouts[0].addLayout(self.__home_button_layout,					2, 0, 1, 1)
 		# Add pages to containers
-		self.__main_page_container.addWidget(self.__home_page)
+		self.__main_page_container.addWidget(self.__home_pages[0])
 		self.__main_page_container.addWidget(self.__settings_page)
 		self.__page_banner_container.addWidget(self.__home_banner)
 		self.__page_banner_container.addWidget(self.__settings_banner)
@@ -227,13 +236,9 @@ class MainWindow(QMainWindow):
 		self.__settings_page_container.addWidget(self.__settings_page2)
 		# Add containers to window
 		self.setCentralWidget(self.__main_container)
-		# Initialise controllers
-		# TODO!: Finish this (initialise HomeTabController)
-		# Initialise state values
-		# TODO!: Render tabs (once HomeTabController initialisation has been completed).
-		#		 Use QTabWidget for drawing tabs in GUI.
+		# Initialise states
 		self.__current_main_page = MAIN_PAGE.HOME
-		self.__main_page_container.setCurrentWidget(self.__home_page)
+		self.__main_page_container.setCurrentWidget(self.__home_pages[0])
 		self.__page_banner_container.setCurrentWidget(self.__home_banner)
 		self.__current_settings_page = SETTINGS_PAGE.GENERAL
 		self.__settings_page_container.setCurrentWidget(self.__settings_page1)
@@ -242,6 +247,7 @@ class MainWindow(QMainWindow):
 
 	def startProcessing(self):
 		self.setState(WINDOW_STATE.RUNNING)
+		self.__output_text.setPlainText(EMPTY_STRING)
 		inputText = self.__input_text.toPlainText()
 		self.__backgroundWorker = BackgroundWorker(inputText)
 		self.__backgroundWorker.signals.update.connect(self.updateOutput)
@@ -267,7 +273,7 @@ class MainWindow(QMainWindow):
 		try:
 			self.__current_main_page = MAIN_PAGE(pageName)
 			if self.__current_main_page == MAIN_PAGE.HOME:
-				self.__main_page_container.setCurrentWidget(self.__home_page)
+				self.__main_page_container.setCurrentWidget(self.__home_pages[0])
 				self.__page_banner_container.setCurrentWidget(self.__home_banner)
 			elif self.__current_main_page == MAIN_PAGE.SETTINGS:
 				self.selectSettingsPage(SETTINGS_PAGE.GENERAL.value)

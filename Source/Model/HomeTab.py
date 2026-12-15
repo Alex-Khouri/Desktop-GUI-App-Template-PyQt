@@ -16,7 +16,11 @@ class HomeTab:
 	def getOutputText(self):
 		return self.__output_text
 
-	def setName(self, newName):
+	def setName(self, newName, source:SOURCE):
+		if source != SOURCE.HOME_TAB_CONTROLLER:
+			ERROR(SOURCE.HOME_TAB,
+			    f"Home tab names can only be changed by the designated home tab controller (as this property is used for indexing the controller's collections)")
+			return
 		self.__name = newName
 
 	def setInputText(self, newText):
