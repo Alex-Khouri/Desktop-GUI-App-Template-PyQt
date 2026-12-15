@@ -73,6 +73,10 @@ class MainWindow(QMainWindow):
 		self.__home_banner_layout.setContentsMargins(0, 0, 0, 0)
 		self.__settings_banner_layout.setContentsMargins(0, 0, 0, 0)
 		self.__settings_page_layout.setContentsMargins(0, 0, 0, 0)
+		self.__home_banner_layout.setAlignment(
+			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+		self.__settings_banner_layout.setAlignment(
+			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
 		self.__settings_page_layout.setAlignment(
 			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
 		self.__settings_page1_left_layout.setAlignment(
@@ -86,7 +90,7 @@ class MainWindow(QMainWindow):
 		# Create GUI elements
 		self.__main_page_selector = QComboBox()
 		self.__settings_page_selector = QComboBox()
-		self.__home_page_tabs = QTabWidget()
+		self.__home_page_tab_selector = QTabWidget()
 		self.__input_label = QLabel("Input:")
 		self.__output_label = QLabel("Output:")
 		self.__input_text = QPlainTextEdit()
@@ -128,6 +132,7 @@ class MainWindow(QMainWindow):
 		self.__settings_page_selector.setFixedWidth(SETTINGS_PAGE_SELECTOR_WIDTH)
 		self.__settings_page_selector.setFixedHeight(MAIN_BANNER_ITEM_HEIGHT)
 		# TODO!: Finish implementing tabbed display for home pages
+		self.__home_page_tab_selector.setFixedWidth(HOME_PAGE_TAB_SELECTOR_WIDTH)
 		#---- MAIN BANNER (end)
 		self.__output_text.setReadOnly(True)
 		self.__settings_input_1.setFixedWidth(SETTINGS_INPUT_WIDTH)
@@ -191,7 +196,7 @@ class MainWindow(QMainWindow):
 		self.__main_banner_layout.addWidget(self.__page_banner_container)
 		self.__main_banner_layout.addStretch() # Add space to shift subsequent items across
 		self.__main_banner_layout.addWidget(self.__main_page_selector)
-		self.__home_banner_layout.addWidget(self.__home_page_tabs)
+		self.__home_banner_layout.addWidget(self.__home_page_tab_selector)
 		self.__settings_banner_layout.addWidget(self.__settings_page_selector)
 		self.__settings_page_layout.addWidget(self.__settings_page_container,				0, 0, 1, 1)
 		self.__home_page_layouts[0].addWidget(self.__input_label,							0, 0, 1, 1)
