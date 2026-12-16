@@ -24,8 +24,6 @@ class MainWindow(QMainWindow):
 		self.__settings_page_selector = QTabWidget()
 		self.__home_pages: list[QWidget] = list()
 		self.__settings_pages: list[QWidget] = list()
-		# TODO: Remove unnecessary instance reference to settings pages (as they're only required
-		#		during initialisation of this class).
 		self.__settings_page1 = QWidget()
 		self.__settings_page2 = QWidget()
 		self.__settings_page1_left_column = QWidget()
@@ -37,14 +35,10 @@ class MainWindow(QMainWindow):
 		self.__settings_pages.append(self.__settings_page1)
 		self.__settings_pages.append(self.__settings_page2)
 		# Create separators
-		self.__settings_page1_header_separator = QFrame()
 		self.__settings_page1_column_separator = QFrame()
-		self.__settings_page2_header_separator = QFrame()
 		self.__settings_page2_column_separator = QFrame()
 		# Configure separators
-		self.__settings_page1_header_separator.setFrameShape(QFrame.Shape.HLine)
 		self.__settings_page1_column_separator.setFrameShape(QFrame.Shape.VLine)
-		self.__settings_page2_header_separator.setFrameShape(QFrame.Shape.HLine)
 		self.__settings_page2_column_separator.setFrameShape(QFrame.Shape.VLine)
 		# Create layouts
 		self.__main_layout = QGridLayout(self.__main_container)
@@ -74,6 +68,8 @@ class MainWindow(QMainWindow):
 			Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
 		# Create GUI elements
 		self.__main_page_selector = QComboBox()
+		# TODO: Figure out which input elements need to be multiplied and stored in collections
+		# TODO: Fix layout-adding warnings
 		self.__input_label = QLabel("Input:")
 		self.__output_label = QLabel("Output:")
 		self.__input_text = QPlainTextEdit()
@@ -182,14 +178,12 @@ class MainWindow(QMainWindow):
 		self.__home_button_layout.addWidget(self.__start_button, 							0, 0, 1, 1)
 		self.__home_button_layout.addWidget(self.__cancel_button,							0, 1, 1, 1)
 		self.__home_button_layout.addWidget(self.__clear_button, 							0, 2, 1, 1)
-		self.__settings_page1_layout.addWidget(self.__settings_page1_header_separator,		0, 0, 1, 3)
-		self.__settings_page1_layout.addWidget(self.__settings_page1_left_column,			1, 0, 1, 1)
-		self.__settings_page1_layout.addWidget(self.__settings_page1_column_separator,		1, 1, 1, 1)
-		self.__settings_page1_layout.addWidget(self.__settings_page1_right_column,			1, 2, 1, 1)
-		self.__settings_page2_layout.addWidget(self.__settings_page2_header_separator,		0, 0, 1, 3)
-		self.__settings_page2_layout.addWidget(self.__settings_page2_left_column,			1, 0, 1, 1)
-		self.__settings_page2_layout.addWidget(self.__settings_page2_column_separator,		1, 1, 1, 1)
-		self.__settings_page2_layout.addWidget(self.__settings_page2_right_column,			1, 2, 1, 1)
+		self.__settings_page1_layout.addWidget(self.__settings_page1_left_column,			0, 0, 1, 1)
+		self.__settings_page1_layout.addWidget(self.__settings_page1_column_separator,		0, 1, 1, 1)
+		self.__settings_page1_layout.addWidget(self.__settings_page1_right_column,			0, 2, 1, 1)
+		self.__settings_page2_layout.addWidget(self.__settings_page2_left_column,			0, 0, 1, 1)
+		self.__settings_page2_layout.addWidget(self.__settings_page2_column_separator,		0, 1, 1, 1)
+		self.__settings_page2_layout.addWidget(self.__settings_page2_right_column,			0, 2, 1, 1)
 		self.__settings_page1_left_layout.addWidget(self.__settings_input_label_1,			0, 0, 1, 1)
 		self.__settings_page1_left_layout.addWidget(self.__settings_input_label_2,			1, 0, 1, 1)
 		self.__settings_page1_left_layout.addWidget(self.__settings_input_1,				0, 1, 1, 1)
