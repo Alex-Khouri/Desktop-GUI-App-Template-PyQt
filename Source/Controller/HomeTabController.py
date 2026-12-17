@@ -9,6 +9,9 @@ class HomeTabController:
 		self.__ordered_tabs: list[HomeTab] = list()
 		if createFirstTab: self.addTab()
 
+	def getTabs(self):
+		return self.__ordered_tabs
+
 	def getTab(self, tabName:str):
 		return self.__tabs.get(tabName, None)
 
@@ -19,8 +22,11 @@ class HomeTabController:
 			return None
 		return self.__ordered_tabs[tabIndex]
 
+	def getTabCount(self):
+		return len(self.__tabs)
+
 	def addTab(self):
-		newTabName = f"{HOME_TAB_DEFAULT_BASE_NAME} {len(self.__ordered_tabs) + 1}"
+		newTabName = f"[ {len(self.__ordered_tabs) + 1} ]"
 		if newTabName in self.__tabs:
 			ERROR(SOURCE.HOME_TAB_CONTROLLER,
 			    f"Unable to add '{newTabName}' tab, as it already exists in collection")

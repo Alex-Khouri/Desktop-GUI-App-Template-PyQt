@@ -101,6 +101,7 @@ class MainWindow(QMainWindow):
 		#---- PAGE SELECTORS (start)
 		self.__home_page_selector.addTab(self.__home_pages[0],
 		                        	self.__home_tab_controller.getTab(0).getName())
+		self.__home_page_selector.setTabsClosable(True)
 		self.__settings_page_selector.addTab(self.__settings_general, SETTINGS_PAGE.GENERAL.value)
 		self.__settings_page_selector.addTab(self.__settings_advanced, SETTINGS_PAGE.ADVANCED.value)
 		#---- PAGE SELECTORS (end)

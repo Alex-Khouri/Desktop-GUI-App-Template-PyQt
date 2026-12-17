@@ -6,7 +6,6 @@ CREATE_FIRST_TAB					= True
 DONT_CREATE_FIRST_TAB				= False
 
 # GUI
-HOME_TAB_DEFAULT_BASE_NAME			= "Tab"
 HOME_PAGE_TAB_SELECTOR_WIDTH		= 550
 MAIN_BANNER_ITEM_HEIGHT				= 35 # Must be enough to accommodate all banner GUI elements
 MAIN_PAGE_SELECTOR_WIDTH			= 150
